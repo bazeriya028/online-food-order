@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    
+
+    <h1>Welcome to Online Food Ordering Website</h1>
+    <h2 id="cart">Cart:0 | Total:₹0</h2>
+    <h3 id="bill"></h3>
+    
+
+    <div class="food-container">
+
+        <div class="food-card">
+            <img src="{{ url_for('static', filename='images/pizza.jpg') }}">
+            <h2>Pizza</h2>
+            <p>Price: ₹199</p>
+            <button onclick="addToCart('Pizza',199)">Add to Cart</button>
+             <button onclick="removeFromCart('Pizza',199)">Remove</button>
+        </div>
+
+        <div class="food-card">
+            <img src="{{ url_for('static', filename='images/burger.png') }}">
+
+            <h2>Burger</h2>
+            <p>Price: ₹149</p>
+            <button onclick="addToCart('Burger',149)">Add to Cart</button>
+            <button onclick="removeFromCart('Burger',149)">Remove</button>
+            
+        </div>
+
+        <div class="food-card">
+            <img src="{{ url_for('static', filename='images/friedrice.jpg') }}">
+            <h2>Fried Rice</h2>
+            <p>Price: ₹129</p>
+            <button onclick="addToCart('Fried Rice',129)">Add to Cart</button>
+            <button onclick="removeFromCart('Fried Rice',129)"> Remove</button>
+        </div>
+
+    </div>
+    
+
+<div class="payment-box">
+
+
+</div>
+<a href="/checkout">
+    <button>BUY NOW</button>
+</a>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

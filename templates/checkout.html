@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout</title>
+</head>
+
+<body style="text-align:center; font-family:Arial;">
+
+<h2>Place Your Order</h2>
+
+<input type="text" placeholder="Enter Name">
+<br><br>
+
+<textarea placeholder="Delivery Address"></textarea>
+<br><br>
+
+<select id="paymentMethod" onchange="showQR()">
+
+    <option value="">Select Payment Method</option>
+
+    <option value="cod">Cash on Delivery</option>
+
+    <option value="upi">UPI</option>
+
+</select>
+
+<br><br>
+
+<div id="qrCode" style="display:none;">
+
+    <h3>Scan & Pay</h3>
+
+    <img src="{{ url_for('static', filename='images/upi.jpeg') }}" width="250">
+
+</div>
+
+<br>
+
+<button onclick="placeOrder()">
+    Place Order
+</button>
+
+<div id="bill" style="display:none; margin-top:20px;">
+
+    <h2>Bill Details</h2>
+
+    <p>Pizza - ₹199</p>
+
+    <p>Burger - ₹149</p>
+
+    <h3>Total: ₹348</h3>
+
+    <p id="paymentStatus"></p>
+
+    <h2 style="color:green;">
+        Order Placed Successfully ✅
+    </h2>
+
+</div>
+
+<script>
+
+function showQR() {
+
+    var payment =
+    document.getElementById("paymentMethod").value;
+
+    if(payment == "upi") {
+
+        document.getElementById("qrCode").style.display = "block";
+    }
+
+    else {
+
+        document.getElementById("qrCode").style.display = "none";
+    }
+}
+
+function placeOrder() {
+
+    document.getElementById("bill").style.display = "block";
+
+    var payment =
+    document.getElementById("paymentMethod").value;
+
+    if(payment == "upi") {
+
+        document.getElementById("paymentStatus").innerHTML =
+        "Payment Status: Paid ✅";
+    }
+
+    else {
+
+        document.getElementById("paymentStatus").innerHTML =
+        "Payment Status: Not Paid ❌";
+    }
+}
+
+</script>
+
+</body>
+
+</html>
